@@ -1,0 +1,17 @@
+// Cloudflare Workers configuration (used by `npx wrangler deploy` and Workers Builds).
+// Static files come from ./site; only requests that match no file reach src/worker.js.
+// Secrets (RESEND_API_KEY, CONTACT_TO_EMAIL, …) are set in the Cloudflare dashboard,
+// never here: this file is public.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "aidaikasymova-website",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

@@ -16,7 +16,7 @@ function* jsFiles(dir) {
 }
 
 let failed = 0, count = 0;
-for (const dir of ['site', 'functions', 'scripts', 'tests']) {
+for (const dir of ['site', 'functions', 'src', 'scripts', 'tests']) {
   for (const file of jsFiles(dir)) {
     count++;
     try { execFileSync(process.execPath, ['--check', file], { stdio: 'pipe' }); } catch (err) {

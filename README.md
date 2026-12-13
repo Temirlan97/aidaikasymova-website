@@ -20,7 +20,9 @@ site/                      ← everything that is published
   js/contact-form.js       the contact form UI
   js/data/book.js          ✏️  prices, stores, tales: edit this when prices change
   js/lib/*.js              pure, unit-tested logic (store choice, moon, validation…)
-functions/api/contact.js   Cloudflare Pages Function: POST /api/contact → email
+functions/api/contact.js   the contact handler: POST /api/contact → email
+src/worker.js              Cloudflare Worker entry: routes /api/contact, everything else is static
+wrangler.jsonc             Cloudflare Workers config (serves ./site)
 tests/                     node:test unit tests (100% coverage of logic + function)
 scripts/                   local dev server, syntax checker
 ```
@@ -35,7 +37,7 @@ npm run verify     # syntax check + all tests with coverage
 ```
 
 To run exactly as Cloudflare does (with real email), copy `.dev.vars.example` to `.dev.vars`,
-fill it in, then run `npm run dev` (uses Wrangler).
+fill it in, then run `npm run dev` (uses Wrangler and the Workers runtime).
 
 ## Updating prices
 
@@ -43,19 +45,19 @@ Open `site/js/data/book.js`. Real prices for every store are in KDP:
 **Bookshelf → "…" next to each format → Edit pricing**. Use `null` for "see it on Amazon" and
 `false` when a format isn't sold in that store. `npm test` checks the file is consistent.
 
-## Deploying (Cloudflare Pages, free)
+## Deploying (Cloudflare Workers, free)
 
 1. Push this repo to GitHub.
-2. Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to Git** → pick the repo.
-   - Build command: *(none)*
-   - Build output directory: `site`
-   - The `functions/` folder is picked up automatically.
+2. Cloudflare dashboard → **Workers & Pages → Create → Import a repository** → pick the repo.
+   Leave the build command empty and keep the deploy command `npx wrangler deploy`.
+   Everything else comes from `wrangler.jsonc` (static files from `site/`, API from `src/worker.js`).
+   *(Cloudflare Pages also works: build output directory `site`; it picks up `functions/` itself.)*
 3. **Email sending:** create a free account at [resend.com](https://resend.com) and an API key.
    Until a domain is verified in Resend, it can only deliver to the address the Resend account
    was created with, so sign up with the inbox that should receive the letters.
-   Once the site's domain is bought, verify it in Resend and set `CONTACT_FROM_EMAIL`
+   Once the site's domain is verified in Resend, set `CONTACT_FROM_EMAIL`
    (e.g. `Website <hello@your-domain>`) for better deliverability.
-4. Pages project → **Settings → Variables and Secrets** (Production), add:
+4. Worker → **Settings → Variables and Secrets**, add:
 
    | Name | Type | Value |
    |---|---|---|
@@ -66,7 +68,7 @@ Open `site/js/data/book.js`. Real prices for every store are in KDP:
    | `ALLOWED_ORIGINS` | Text | optional, extra origins, comma-separated |
 
    The recipient address is deliberately **not** in the code, so it never appears in this public repo.
-5. **Custom domain:** Pages project → Custom domains → add it (HTTPS is automatic).
+5. **Custom domain:** Worker → **Settings → Domains & Routes → Add → Custom domain** (HTTPS is automatic).
 
 ### Optional: stronger spam protection
 

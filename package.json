@@ -9,9 +9,10 @@
   },
   "scripts": {
     "start": "node scripts/dev-server.js",
-    "test": "node --test --experimental-test-coverage --test-coverage-lines=90 --test-coverage-include=site/js/lib/** --test-coverage-include=site/js/data/** --test-coverage-include=functions/** \"tests/**/*.test.js\"",
+    "test": "node --test --experimental-test-coverage --test-coverage-lines=90 --test-coverage-include=site/js/lib/** --test-coverage-include=site/js/data/** --test-coverage-include=functions/** --test-coverage-include=src/** \"tests/**/*.test.js\"",
     "check": "node scripts/check-syntax.js",
     "verify": "npm run check && npm test",
-    "dev": "npx wrangler@3 pages dev site"
+    "dev": "npx wrangler@4 dev",
+    "deploy": "npx wrangler@4 deploy"
   }
 }
