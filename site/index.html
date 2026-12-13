@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tales of the Moon · Aidai Kasymova</title>
+<meta name="description" content="Tales of the Moon by Aidai Kasymova: ten magical tales whispered by the Moon, for dreamers aged 7 to 17. Hardcover, paperback and Kindle.">
+<meta name="theme-color" content="#0b1036">
+<meta property="og:title" content="Tales of the Moon · Aidai Kasymova">
+<meta property="og:description" content="Ten tales whispered by the Moon. All you need to do is listen.">
+<meta property="og:image" content="https://aidaikasymova.com/assets/cover.jpg">
+<meta property="og:url" content="https://aidaikasymova.com/">
+<link rel="canonical" href="https://aidaikasymova.com/">
+<meta property="og:type" content="book">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b1036'/%3E%3Cpath d='M62 18a34 34 0 1 0 0 64a28 28 0 1 1 0-64z' fill='%23fff4d6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- The sky: gradient, twilight glow, stars canvas -->
+<div class="sky-bg" aria-hidden="true"></div>
+<div class="horizon" aria-hidden="true"></div>
+<div class="deep" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<!-- The Moon waxes as you scroll. Touch it for a whisper. -->
+<button class="moon" id="moon" aria-label="Touch the Moon to hear a whisper">
+  <svg viewBox="-60 -60 120 120" aria-hidden="true">
+    <defs>
+      <radialGradient id="moonGlow" cx="0" cy="0" r="60" gradientUnits="userSpaceOnUse">
+        <stop offset=".55" stop-color="#fff4d6" stop-opacity=".35"/>
+        <stop offset="1" stop-color="#fff4d6" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="moonLight" cx="-12" cy="-14" r="58" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#fffdf2"/>
+        <stop offset=".6" stop-color="#f6ebcb"/>
+        <stop offset="1" stop-color="#d8c9a2"/>
+      </radialGradient>
+      <clipPath id="moonClip"><path id="moonClipPath" d=""/></clipPath>
+    </defs>
+    <circle class="moon-halo" r="58" fill="url(#moonGlow)"/>
+    <circle r="40" fill="#1a2150" opacity=".55"/>
+    <g clip-path="url(#moonClip)">
+      <circle r="40" fill="url(#moonLight)"/>
+      <g fill="#b9a982" opacity=".28">
+        <circle cx="-14" cy="-10" r="7"/><circle cx="10" cy="12" r="9"/>
+        <circle cx="16" cy="-16" r="4"/><circle cx="-6" cy="20" r="4.5"/>
+        <circle cx="24" cy="2" r="3"/><circle cx="-24" cy="8" r="3.5"/>
+      </g>
+    </g>
+  </svg>
+</button>
+<div class="whisper" id="whisper" role="status" aria-live="polite"></div>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero" id="top">
+    <div class="hero-text">
+      <p class="eyebrow">✦ Ten tales, told by moonlight ✦</p>
+      <h1 class="title" aria-label="Tales of the Moon">
+        <span class="t-big" data-split>Tales</span>
+        <span class="t-small" data-split>of the</span>
+        <span class="t-big" data-split>Moon</span>
+      </h1>
+      <p class="byline">by <span>Aidai Kasymova</span></p>
+      <p class="lede">A magical collection for dreamers aged 7 to 17, and for every grown-up who still looks up.</p>
+      <div class="cta">
+        <a class="btn primary" href="#formats">Bring the Moon home</a>
+        <a class="btn ghost" href="#tales">Wander the tales</a>
+      </div>
+    </div>
+
+    <div class="hero-book">
+      <div class="book-float">
+        <button class="book" id="book" aria-label="Turn the book over">
+          <span class="book-tilt">
+            <span class="book-inner">
+              <span class="face front">
+                <img src="assets/cover.jpg" width="1000" height="1422" alt="Cover of Tales of the Moon: a girl with a long braid sits on a crescent moon among the clouds">
+                <span class="glint g1">✦</span><span class="glint g2">✦</span><span class="glint g3">✧</span>
+              </span>
+              <span class="face back">
+                <span class="back-moon">☾</span>
+                <span class="back-quote">“What truly matters is always within us.”</span>
+                <span class="back-sub">Ten tales · One Moon<br>76 pages of wonder</span>
+                <span class="back-hint">tap to turn back</span>
+              </span>
+            </span>
+          </span>
+        </button>
+      </div>
+      <p class="book-hint">tap the book to turn it over</p>
+    </div>
+
+    <div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div>
+    <a class="scroll-hint" href="#story">scroll, and watch the Moon grow<span aria-hidden="true">↓</span></a>
+  </header>
+
+  <!-- ============ STORY ============ -->
+  <section class="story" id="story">
+    <p class="eyebrow reveal">✦ Once upon a moonlit night ✦</p>
+    <p class="big-words" data-words>Under the shimmering light of the Moon, stories are born.</p>
+    <p class="mid-words" data-words>Here, an invisible key unlocks hearts, and the stars teach how to share their light.</p>
+  </section>
+
+  <!-- ============ TALES / CONSTELLATION ============ -->
+  <section class="tales" id="tales">
+    <p class="eyebrow reveal">✦ The ten tales ✦</p>
+    <h2 class="reveal">Ten stars, ten tales</h2>
+    <p class="section-lede reveal">Each star holds one story. Touch them all to light the whole constellation.</p>
+
+    <div class="constellation reveal" id="constellation">
+      <svg class="c-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <!-- stars are added by js/main.js -->
+    </div>
+
+    <div class="tale-card" id="taleCard" aria-live="polite">
+      <p class="tc-num">✦</p>
+      <h3 class="tc-title">Touch a star to begin</h3>
+      <p class="tc-line">Every one of them is waiting to be found.</p>
+    </div>
+    <p class="c-count" id="cCount"><span>0</span> of 10 stars lit</p>
+  </section>
+
+  <!-- ============ QUOTE ============ -->
+  <section class="quote">
+    <blockquote>
+      <p class="quote-text" data-shimmer>All you need to do is listen to the whisper of the Moon.</p>
+    </blockquote>
+  </section>
+
+  <!-- ============ DETAILS ============ -->
+  <section class="details">
+    <div class="orbs">
+      <div class="orb reveal"><b>10</b><span>tales of wonder<br>&amp; meaning</span></div>
+      <div class="orb reveal"><b>7–17</b><span>for young readers<br>&amp; read-alouds</span></div>
+      <div class="orb reveal"><b>76</b><span>pages to<br>dream inside</span></div>
+    </div>
+    <p class="details-note reveal">They’ll teach, inspire, and remind you that falling is only part of the journey, that the smallest can do great deeds, and that every stage of life is beautiful in its own way.</p>
+  </section>
+
+  <!-- ============ FORMATS ============ -->
+  <section class="formats" id="formats">
+    <p class="eyebrow reveal">✦ Bring the Moon home ✦</p>
+    <h2 class="reveal">Choose your copy</h2>
+    <div class="store-pick reveal">
+      <label for="storeSelect">Shopping from</label>
+      <span class="select-wrap"><select id="storeSelect"></select></span>
+    </div>
+    <div class="cards">
+      <article class="card featured reveal" data-format="hardcover">
+        <span class="badge">A keepsake</span>
+        <div class="card-icon" aria-hidden="true">☾</div>
+        <h3>Hardcover</h3>
+        <p>For the bedside shelf, the birthday gift, the book that gets passed down.</p>
+        <p class="price">£19.99</p>
+        <a class="btn primary buy" href="https://www.amazon.co.uk/dp/B0HT5RNZ9Y" target="_blank" rel="noopener">Buy on Amazon</a>
+      </article>
+      <article class="card reveal" data-format="paperback">
+        <div class="card-icon" aria-hidden="true">✧</div>
+        <h3>Paperback</h3>
+        <p>Light enough for a school bag and made for reading under the covers.</p>
+        <p class="price">£12.99</p>
+        <a class="btn ghost buy" href="https://www.amazon.co.uk/dp/B0HTB5RH4Y" target="_blank" rel="noopener">Buy on Amazon</a>
+      </article>
+      <article class="card reveal" data-format="kindle">
+        <div class="card-icon" aria-hidden="true">✦</div>
+        <h3>Kindle</h3>
+        <p>The Moon in your pocket. Free to read with Kindle Unlimited.</p>
+        <p class="price">£3.99</p>
+        <a class="btn ghost buy" href="https://www.amazon.co.uk/dp/B0H7NX2TDX" target="_blank" rel="noopener">Buy on Amazon</a>
+      </article>
+    </div>
+    <p class="price-note reveal" id="priceNote" aria-live="polite">Prices are set by Amazon UK and may change.</p>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact" id="contact" aria-labelledby="contactTitle">
+    <p class="eyebrow reveal">✦ Send a letter by moonlight ✦</p>
+    <h2 class="reveal" id="contactTitle">Write to Aidai</h2>
+    <p class="section-lede reveal">A question, a school visit, a story your child loved? Aidai reads every letter.</p>
+
+    <!-- To turn on Cloudflare Turnstile spam protection, put your public site key in data-turnstile-sitekey. -->
+    <form class="contact-form reveal" id="contactForm" novalidate data-turnstile-sitekey="">
+      <div class="field">
+        <label for="cName">Your name</label>
+        <input id="cName" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="cName-err">
+        <p class="field-error" id="cName-err"></p>
+      </div>
+      <div class="field">
+        <label for="cEmail">Your email</label>
+        <input id="cEmail" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="cEmail-err">
+        <p class="field-error" id="cEmail-err"></p>
+      </div>
+      <div class="field field-wide">
+        <label for="cMessage">Your message</label>
+        <textarea id="cMessage" name="message" rows="5" maxlength="5000" required aria-describedby="cMessage-err cMessage-count"></textarea>
+        <p class="field-meta"><span class="field-error" id="cMessage-err"></span><span class="count" id="cMessage-count">0 / 5000</span></p>
+      </div>
+      <!-- Honeypot: hidden from people, irresistible to bots. -->
+      <div class="hp" aria-hidden="true">
+        <label for="cWebsite">Leave this empty</label>
+        <input id="cWebsite" name="hp_field" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="turnstile" id="turnstileBox"></div>
+      <div class="contact-actions field-wide">
+        <button class="btn primary" type="submit" id="contactSend">
+          <span class="send-label">Send your letter</span>
+          <span class="letter" aria-hidden="true">✉</span>
+        </button>
+        <p class="tiny">Your message goes straight to Aidai’s inbox. It isn’t stored here or used for anything else.</p>
+      </div>
+      <p class="contact-status field-wide" id="contactStatus" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <!-- ============ WISH / FOOTER ============ -->
+  <footer class="wish" id="wish-section">
+    <p class="eyebrow reveal">✦ Before you go ✦</p>
+    <h2 class="reveal">Make a wish</h2>
+    <p class="section-lede reveal">Write it down and send it to the sky. It will stay up there as a star.</p>
+    <form class="wish-form reveal" id="wishForm" autocomplete="off">
+      <label for="wishInput" class="sr-only">Your wish</label>
+      <input id="wishInput" maxlength="60" placeholder="Whisper a wish…" enterkeyhint="send">
+      <button class="btn primary" type="submit">Send it to the stars</button>
+    </form>
+    <p class="tiny reveal">Wishes never leave your device. Only the stars will know.</p>
+
+    <div class="goodnight">
+      <p class="gn-script">Goodnight</p>
+      <p class="tiny">© Aidai Kasymova · <a href="#contact">write to Aidai</a> · <a href="#top">back to the first star ↑</a></p>
+    </div>
+  </footer>
+</main>
+
+<a class="float-buy" id="floatBuy" href="#formats">✦ Get the book</a>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

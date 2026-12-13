@@ -1,0 +1,17 @@
+{
+  "name": "aidai-kasymova-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Author website for Aidai Kasymova: a magical night-sky site for her books.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node scripts/dev-server.js",
+    "test": "node --test --experimental-test-coverage --test-coverage-lines=90 --test-coverage-include=site/js/lib/** --test-coverage-include=site/js/data/** --test-coverage-include=functions/** \"tests/**/*.test.js\"",
+    "check": "node scripts/check-syntax.js",
+    "verify": "npm run check && npm test",
+    "dev": "npx wrangler@3 pages dev site"
+  }
+}

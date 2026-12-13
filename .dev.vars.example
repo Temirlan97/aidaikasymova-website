@@ -1,0 +1,11 @@
+# Copy to .dev.vars for `npm run dev` (wrangler). Never commit .dev.vars. Placeholders only.
+# Required: Resend API key (https://resend.com/api-keys).
+RESEND_API_KEY=re_xxx
+# Required: where messages are delivered; comma-separate several addresses.
+CONTACT_TO_EMAIL=you@example.com
+# Optional: verified sender; defaults to "Website <onboarding@resend.dev>".
+CONTACT_FROM_EMAIL=Website <hello@example.com>
+# Optional: Cloudflare Turnstile secret; leave empty to skip the captcha check.
+TURNSTILE_SECRET_KEY=
+# Optional: extra allowed Origin values, comma-separated (the site's own origin is always allowed).
+ALLOWED_ORIGINS=http://localhost:8788,https://example.com
